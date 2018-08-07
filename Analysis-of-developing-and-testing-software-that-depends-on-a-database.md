@@ -28,11 +28,24 @@ comprises Junit, DbUnit
 
 It uses one of xUnit patterns **Four-Phase Test** answering the question: How do we structure our test logic to make what we are testing obvious? 
 
-Each test has four distinct phases that are executed in sequence: **fixture setup, exercise SUT, result verification, and fixture teardown**. Why? The test reader must be able to quickly determine what behavior the test is verifying. 
+Each test has **four** distinct **phases** that are executed in sequence: **fixture setup, exercise SUT, result verification, and fixture teardown**. Why? The test reader must be able to quickly determine what behavior the test is verifying. 
 * Fixture setup establishes the SUT’s state prior to the test, which is an important input to the test. 
 * The exercise SUT phase is where we actually run the software we are testing. 
 * The result verification phase of the test is where we specify the expected outcome. 
 * The final phase, fixture teardown, is all about housekeeping.
+
+```java
+//spring-test-dbunit test example
+
+@Test
+@DatabaseSetup(value = "insert.xml")
+@DatabaseSetup(connection="customerDataSource", value="insert-custs.xml")
+@DatabaseTearDown
+public void testInsert() throws Exception {
+	// Inserts "insert.xml" into dataSource and "insert-custs.xml" into customerDataSource
+	// ...
+}
+```
 
 ## Bootique-Cayenne-Test
 ### Use cases
