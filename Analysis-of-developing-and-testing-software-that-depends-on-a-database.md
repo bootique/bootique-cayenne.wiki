@@ -1,3 +1,9 @@
+## Preface
+**The goals of the paper:** _1._ _compare what options to write tests we have to what we desire_, _2._ _assess alternatives DbUnit integration into bootique-cayenne-test and being on the line with JUnit rules_. 
+
+To meet the goals, let's answer the questions: what kind of variants to write test cases [DBUnit](http://dbunit.sourceforge.net) (a JUnit extension) suggests?; how we can use [JUnit5](https://junit.org/junit5/) new features to organize lifecycle of the tests?; are there some known xUnit patterns to improve our test-framework?; would be possible to provide Json, CSV data import feature into the framework?
+
+
 ## Introduction into xUnit
 xUnit is a collective name for several unit testing frameworks ([JUnit](https://junit.org/junit5/) for Java, [RUnit](http://runit.sourceforge.net/) for R, etc.). All xUnit frameworks share basic component architecture:
 * **Test Runner** - an application that instantiates a Test Suite Object and executes all the Testcase Objects it contains. 
@@ -50,3 +56,4 @@ public void testInsert() throws Exception {
 
 ## Bootique-Cayenne-Test
 ### Use cases
+//TODO:...
