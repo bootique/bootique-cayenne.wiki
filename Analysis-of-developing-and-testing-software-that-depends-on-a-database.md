@@ -36,11 +36,11 @@ Each test has **four** distinct **phases** that are executed in sequence: **fixt
 
 ```java
 //spring-test-dbunit test example
-
 @Test
 @DatabaseSetup(value = "insert.xml")
 @DatabaseSetup(connection="customerDataSource", value="insert-custs.xml")
-@DatabaseTearDown
+@DatabaseTearDown(type = DatabaseOperation.DELETE_ALL, value = "clear.dataset.xml")
+@ExpectedDatabase("expectedData.xml")
 public void testInsert() throws Exception {
 	// Inserts "insert.xml" into dataSource and "insert-custs.xml" into customerDataSource
 	// ...
