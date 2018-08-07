@@ -35,7 +35,8 @@ Each test has **four** distinct **phases** that are executed in sequence: **fixt
 * The final phase, fixture teardown, is all about housekeeping.
 
 ```java
-//spring-test-dbunit test example
+//spring-test-dbunit test skeleton
+
 @Test
 @DatabaseSetup(value = "insert.xml")
 @DatabaseSetup(connection="customerDataSource", value="insert-custs.xml")
