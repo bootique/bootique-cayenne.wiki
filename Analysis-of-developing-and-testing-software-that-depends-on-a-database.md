@@ -1,17 +1,25 @@
 ## Introduction into xUnit
 xUnit is a collective name for several unit testing frameworks ([JUnit](https://junit.org/junit5/) for Java, [RUnit](http://runit.sourceforge.net/) for R, etc.). All xUnit frameworks share basic component architecture:
-* Test Runner - an application that instantiates a Test Suite Object and executes all the Testcase Objects it contains. 
-* Test Case - a procedure, whether manually executed or automated, that can be used to verify that the system under test (SUT) is behaving as expected. Often called a test case.
-* Test Fixture - all the things we need to have in place to run a test and expect a particular outcome (i.e., the test context). Some variants of xUnit keep the concept of the test context separate from the Testcase Class that creates it; JUnit and its direct ports fall into this camp. 
-* Test Suit - a way to name a collection of tests that we want to run together.
-* Test Run - a test or test suite can be run many times, each time yielding a different test result. Some commercial test automation tools record the results of each test run for prosperity.
-* Assertions - a statement that something should be true. In xUnit-style Test Automation Frameworks, an assertion takes the form of an Assertion Method that fails when the actual outcome passed to it does not match the expected outcome.
+* **Test Runner** - an application that instantiates a Test Suite Object and executes all the Testcase Objects it contains. 
+* **Test Case** - a procedure, whether manually executed or automated, that can be used to verify that the system under test (SUT) is behaving as expected. Often called a test case.
+* **Test Fixture** - all the things we need to have in place to run a test and expect a particular outcome (i.e., the test context). Some variants of xUnit keep the concept of the test context separate from the Testcase Class that creates it; JUnit and its direct ports fall into this camp. 
+* **Test Suit** - a way to name a collection of tests that we want to run together.
+* **Test Run** - a test or test suite can be run many times, each time yielding a different test result. Some commercial test automation tools record the results of each test run for prosperity.
+* **Assertions** - a statement that something should be true. In xUnit-style Test Automation Frameworks, an assertion takes the form of an Assertion Method that fails when the actual outcome passed to it does not match the expected outcome.
 
 ## Testing with Database
+Applications with databases present some special challenges when writing tests.
 ### Issues with Databases
-//TODO:...
+* **Persistent Fixture** - the data in a database may potentially persist long after we run our test.
+* **Shared Fixture** - the problem arises when the tests being run from two or more Test Runners interact by  accessing the same fixture objects in the shared database instance.
+* **General Fixture** - tests rely on databases as a large General Fixture that many tests use for different purposes.
+
 ### Techniques for testing with databases
-//TODO:...
+* **Database Sandbox** - provide a separate test database for each developer or tester, it helps to avoid Test Run Wars. **Implementation:** Dedicated Database Sandbox, DB Schema per Test Runner, Database Partitioning Scheme.
+* **Stored Procedure Test.** **Implementation:** In-Database Stored Procedure Test, Remoted Stored Procedure Test.
+* **Table Truncation Teardown** - truncate the tables modified during the test to tear down the fixture. **Implementation:** Lazy Teardow.
+* **Transaction Rollback Teardown** - roll back the uncommitted test transaction as part of the teardown.
+**Implementation:** Object Transaction Rollback Teardown, Database Transaction Rollback Teardown.
 
 ## Variants of xUnit 
 
@@ -28,10 +36,3 @@ Each test has four distinct phases that are executed in sequence: **fixture setu
 
 ## Bootique-Cayenne-Test
 ### Use cases
-
-
-
-
-
-
-
